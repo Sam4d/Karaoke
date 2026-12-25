@@ -1,20 +1,27 @@
 # Mehfil
 
-A responsive karaoke starter for phones and desktops. No npm dependencies or API keys.
+A browser-based karaoke practice tool. Paste a supported YouTube link for playback or use the microphone to see the note you are singing. The pitch display works independently of the video.
 
-## Run
+![Listen → Measure → Compare](docs/workflow.svg)
 
-From this directory run `npm start` (Python 3 required). The static server listens on port 3000. Use HTTPS for remote microphone access; localhost is also permitted by browsers.
+## Run locally
 
-## Features
+Use Python 3 to serve the static files. No packages or API keys are required.
 
-- Curated Bollywood and English song cards and arbitrary YouTube karaoke search, opening externally.
-- Official YouTube privacy-enhanced video embedding from pasted watch/share/Shorts/live URLs. Playback depends on publisher permissions and region. Lyrics are those provided in the video.
-- Local microphone pitch practice displaying nearest note, frequency, and cents deviation. Audio is not recorded or uploaded. Use headphones. Not a song accuracy score.
-- Responsive keyboard-accessible interface with reduced-motion support.
+```bash
+git clone https://github.com/Sam4d/Karaoke.git
+cd Karaoke
+python3 -m http.server 3000 --bind 127.0.0.1
+```
 
-Spotify integration, automatic video matching, licensed catalogs, reference melodies, and song scoring are not implemented. The curated songs are search suggestions, not a licensed or verified playable catalog. No extraction or downloading of media is performed. Fonts load optionally from Google Fonts with system fallbacks.
+Open http://localhost:3000. Wear headphones, enable the microphone and hold a steady note. The display shows frequency in hertz and distance from the nearest note in **cents**. A semitone is 100 cents.
 
-## Validation
+## Check the behavior
 
-`npm run check` validates JavaScript syntax. Setup also exercised pitch detection with synthetic 110, 220, 440, and 880 Hz signals and silence, plus supported/rejected video URLs. Actual microphone quality and third-party playback need device testing.
+- Play a 440 Hz test tone near the microphone. With a clear signal, the display should settle near A4.
+- Stop microphone access and check that practice stops.
+- With Node.js installed, run `npm run check` to check the JavaScript syntax.
+
+Microphone processing runs locally. YouTube handles video playback, and some publishers disable embedding. The pitch display measures the current sound without grading it against a song.
+
+[Interface](index.html) · [Pitch and playback logic](app.js) · [Styles](style.css)
